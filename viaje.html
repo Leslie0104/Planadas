@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planea tu viaje · Planadas, Tolima</title>
+  <meta name="description" content="Cómo llegar a Planadas, clima en vivo, temporadas, consejos prácticos y lista de equipaje.">
+  <meta name="theme-color" content="#1E1511">
+  <link rel="icon" type="image/png" href="img/logo-96.png">
+  <link rel="apple-touch-icon" href="img/logo-256.png">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body class="page-viaje" data-page="viaje">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__ring"><em class="cursor__txt"></em></span><span class="cursor__dot"></span></div>
+
+  <!-- ============ BARRA SUPERIOR ============ -->
+  <header class="topbar" id="topbar">
+    <a href="index.html" class="brand">
+      <img class="brand__logo" src="img/logo-96.png" width="96" height="96" alt="Logo de Planadas: café, naturaleza, personas">
+      <span class="brand__word">Planadas<em>Tolima · Colombia</em></span>
+    </a>
+    <div class="topbar__coords"><span aria-hidden="true">3°11′ N</span><i></i><span aria-hidden="true">75°39′ O</span><a href="viaje.html#viaje" class="wx-chip" id="wxChip" hidden><span class="wx-chip__icon" id="wxChipIcon"></span><b id="wxChipTemp" translate="no">—</b><em id="wxChipText"></em></a></div>
+    <div class="topbar__right">
+      <button class="lang" id="langBtn" type="button" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><i></i><span data-l="en">EN</span></button>
+      <a href="contacto.html" class="topbar__cta">Planear visita</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="indexMenu">
+        <span class="menu-btn__label" data-open="Índice" data-close="Cerrar">Índice</span>
+        <span class="menu-btn__lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MENÚ ÍNDICE ============ -->
+  <nav class="index" id="indexMenu" aria-label="Índice del viaje" aria-hidden="true">
+    <div class="index__bg"></div>
+    <div class="index__inner">
+      <div class="index__col">
+        <p class="label index__eyebrow">Índice del viaje</p>
+        <ol class="index__list">
+          <li><a href="index.html" data-preview="img/fotos/hero.webp" data-label="Inicio"><span class="index__num">I</span><span class="index__name">Inicio</span><span class="index__meta">La montaña</span></a></li>
+          <li><a href="lugares.html" data-preview="img/fotos/iglesia-1.webp" data-label="Lugares"><span class="index__num">II</span><span class="index__name">Lugares</span><span class="index__meta">Parque y alrededores</span></a></li>
+          <li><a href="rutas.html" data-preview="img/fotos/ruta-1.webp" data-label="Rutas cafeteras"><span class="index__num">III</span><span class="index__name">Rutas cafeteras</span><span class="index__meta">Cuatro caminos</span></a></li>
+          <li><a href="cultura.html" data-preview="img/fotos/cultura-danza.webp" data-label="Cultura y sabores"><span class="index__num">IV</span><span class="index__name">Cultura y sabores</span><span class="index__meta">Memoria y cocina</span></a></li>
+          <li><a href="experiencias.html" data-preview="img/fotos/familia-cafetera.webp" data-label="Experiencias y eventos"><span class="index__num">V</span><span class="index__name">Experiencias y eventos</span><span class="index__meta">Con la gente</span></a></li>
+          <li><a href="viaje.html" aria-current="page" data-preview="img/fotos/mapa.webp" data-label="Planea tu viaje"><span class="index__num">VI</span><span class="index__name">Planea tu viaje</span><span class="index__meta">Mapa, clima y maleta</span></a></li>
+          <li><a href="contacto.html" data-preview="img/fotos/contacto.webp" data-label="Contacto"><span class="index__num">VII</span><span class="index__name">Contacto</span><span class="index__meta">Escríbenos</span></a></li>
+        </ol>
+      </div>
+      <aside class="index__aside">
+        <figure class="ph index__preview" id="indexPreview" data-label="Mapa, clima y maleta"><div class="ph__img"><img src="img/fotos/mapa.webp" alt="" loading="lazy" decoding="async"></div></figure>
+        <div class="index__foot index__social">
+          <p><em>Planadas, Tolima</em><br>Cordillera Central de los Andes</p>
+          <div class="flagline" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </aside>
+    </div>
+  </nav>
+
+  <!-- ============ CONTROLES FIJOS ============ -->
+  <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Activar o silenciar el sonido ambiente">
+    <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="sound__txt">
+      <span class="sound__state" id="soundState">Sonido apagado</span>
+      <span class="sound__scene" id="soundScene">Mirlas del bosque de niebla</span>
+    </span>
+  </button>
+
+  <div class="rail" aria-hidden="true">
+    <span class="rail__num" id="railNum">I</span>
+    <span class="rail__line"><i id="railProg"></i></span>
+    <span class="rail__name" id="railName"></span>
+  </div>
+
+  <main id="contenido">
+    <!-- ============ ENCABEZADO ============ -->
+    <section class="page-hero" id="inicio-viaje" data-section="Planea tu viaje" data-num="VI" data-ambience="wind">
+      <figure class="ph page-hero__ph" data-label="Vista aérea de Planadas"><div class="ph__img"><img src="img/fotos/panorama-pueblo.webp" alt="" width="1800" height="1013" fetchpriority="high" decoding="async"></div></figure>
+      <div class="page-hero__body">
+        <p class="label label--light"><span class="label__rule"></span>VI &nbsp;·&nbsp; Planea tu viaje</p>
+        <h1 class="page-hero__title">Planea <em>tu viaje</em></h1>
+        <p class="lede lede--light">Dónde queda, cómo llegar, el clima de hoy y lo que conviene llevar.</p>
+        <nav class="page-hero__toc" aria-label="En esta página">
+          <a href="#mundo" data-link>Dónde queda</a>
+          <a href="#mapa" data-link>Cómo llegar</a>
+          <a href="#viaje" data-link>Clima y consejos</a>
+          <a href="#maleta" data-link>Tu maleta</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ DEL MUNDO A LA MONTAÑA ============ -->
+    <section class="globe" id="mundo" data-section="Del mundo a Planadas" data-num="VI" data-ambience="wind">
+      <div class="globe__stage">
+        <div id="globeViz" role="img" aria-label="Globo terráqueo que se acerca hasta Planadas, Tolima, Colombia"></div>
+        <div class="globe__shade" aria-hidden="true"></div>
+        <div class="globe__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+        <!-- Valores fijos de respaldo: se ven aunque el globo no cargue -->
+        <div class="globe__hud" aria-hidden="true">
+          <div><span>Latitud</span><b id="hudLat" translate="no">3,20° N</b></div>
+          <div><span>Longitud</span><b id="hudLon" translate="no">75,64° O</b></div>
+          <div><span>Altura de vista</span><b id="hudAlt" translate="no">140 km</b></div>
+        </div>
+
+        <div class="globe__captions">
+          <div class="gcap" data-from="0" data-to=".17">
+            <p class="label">Capítulo cero</p>
+            <h2>Un planeta.<br><em>Un grano.</em></h2>
+          </div>
+          <div class="gcap" data-from=".2" data-to=".4">
+            <p class="label">Hemisferio occidental</p>
+            <h2>Sudamérica,<br><em>donde nace el café suave</em></h2>
+          </div>
+          <div class="gcap gcap--co" data-from=".43" data-to=".62">
+            <div class="flagline" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="label">República de</p>
+            <h2>Colombia</h2>
+          </div>
+          <div class="gcap" data-from=".65" data-to=".82">
+            <p class="label">Departamento del</p>
+            <h2>Tolima<br><em>Cordillera Central</em></h2>
+          </div>
+          <div class="gcap gcap--final" data-from=".85" data-to="1.01">
+            <p class="label">3°11′ N &nbsp;·&nbsp; 75°39′ O</p>
+            <h2>Planadas</h2>
+            <p class="gcap__note"><em>La capital cafetera del sur del Tolima</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAPA ============ -->
+    <section class="map" id="mapa" data-section="Mapa" data-num="VI" data-ambience="wind">
+      <div class="map__grid">
+        <header class="map__head">
+          <p class="label label--light"><span class="label__rule"></span>VI &nbsp;·&nbsp; Mapa</p>
+          <h2 class="display display--light">Cómo <em>llegar</em></h2>
+          <p class="lede lede--light">Planadas está en el extremo sur del Tolima, sobre la vertiente oriental de la Cordillera Central, cerca de los límites con Huila y Cauca.</p>
+
+          <!-- VERIFICAR: distancias y tiempos (Rome2Rio: Neiva 117 km ≈2 h 50 min; Ibagué 221 km ≈4 h; Bogotá 319 km ≈5 h 35 min; El Heraldo: ≈5 h desde Neiva) -->
+          <ol class="routes-list">
+            <li><span class="routes-list__from">Desde Neiva</span><i></i><span class="routes-list__t">≈117 km · 3–5 h</span></li>
+            <li><span class="routes-list__from">Desde Ibagué</span><i></i><span class="routes-list__t">≈221 km · 4–6 h</span></li>
+            <li><span class="routes-list__from">Desde Bogotá</span><i></i><span class="routes-list__t">≈319 km · 6–8 h</span></li>
+          </ol>
+          <p class="map__note">Tiempos aproximados en carro particular; en bus pueden ser mayores. Consulta el estado de las vías antes de viajar.</p>
+          <a class="btn-line btn-line--light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Planadas,+Tolima,+Colombia" target="_blank" rel="noopener">Abrir ruta en Google Maps</a>
+        </header>
+
+        <div class="map__frame">
+          <div class="map__ticks" aria-hidden="true"></div>
+          <iframe
+            title="Mapa de Planadas, Tolima, Colombia"
+            src="https://maps.google.com/maps?q=Planadas,%20Tolima,%20Colombia&amp;t=p&amp;z=10&amp;output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map__compass" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><path d="M50 8 L56 50 L50 92 L44 50Z"/><path class="n" d="M50 8 L56 50 L44 50Z"/><text x="50" y="6">N</text></svg>
+          </div>
+          <p class="map__coord">3°11′ N — 75°39′ O</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANEA TU VIAJE ============ -->
+    <section class="trip" id="viaje" data-section="Clima y consejos" data-num="VI" data-ambience="forest">
+      <header class="trip__head">
+        <p class="label"><span class="label__rule"></span>VI &nbsp;·&nbsp; Clima y consejos</p>
+        <h2 class="display">Todo listo <em>para subir</em></h2>
+        <p class="lede">El clima de hoy, la mejor época para venir y lo que conviene saber antes de tomar la carretera hacia la montaña.</p>
+      </header>
+
+      <div class="trip__top">
+        <!-- Clima en vivo (Open-Meteo, gratis y sin clave). Si la API falla, se muestra el clima de referencia. -->
+        <article class="wx" id="wx" aria-live="polite">
+          <div class="wx__head">
+            <p class="wx__eyebrow"><span class="wx__dot"></span>Ahora en Planadas</p>
+            <p class="wx__time" id="wxTime" translate="no"></p>
+          </div>
+          <div class="wx__now">
+            <span class="wx__icon" id="wxIcon"></span>
+            <p class="wx__temp"><b id="wxTemp" translate="no">≈20</b><sup>°C</sup></p>
+            <div class="wx__desc">
+              <p id="wxText">Clima templado de montaña</p>
+              <p class="wx__feels"><span>Sensación</span> <b id="wxFeels" translate="no">—</b></p>
+            </div>
+          </div>
+          <dl class="wx__meta">
+            <div><dt>Humedad</dt><dd id="wxHum" translate="no">—</dd></div>
+            <div><dt>Viento</dt><dd id="wxWind" translate="no">—</dd></div>
+            <div><dt>Lluvia hoy</dt><dd id="wxRain" translate="no">—</dd></div>
+          </dl>
+          <ol class="wx__days" id="wxDays"></ol>
+          <p class="wx__fallback" id="wxFallback">Valor de referencia: temperatura promedio de la cabecera. El pronóstico en vivo aparece cuando hay conexión.</p>
+          <p class="wx__src">Pronóstico: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · cabecera municipal</p>
+        </article>
+
+        <!-- Cuándo venir -->
+        <!-- VERIFICAR: meses de cosecha, lluvias y temporada seca en Planadas -->
+        <article class="season">
+          <h3 class="season__title">Cuándo <em>venir</em></h3>
+          <p class="season__intro">El año en la montaña tiene dos cosechas y dos temporadas de lluvia. Úsalo como referencia.</p>
+          <div class="season__grid" role="table" aria-label="Calendario de temporadas">
+            <div class="season__months" role="row">
+              <span></span>
+              <span>E</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span>
+              <span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span>
+            </div>
+            <div class="season__row" role="row">
+              <span class="season__name">Cosecha de café</span>
+              <i style="--from:4;--to:7" class="season__bar season__bar--harvest"></i>
+              <i style="--from:10;--to:13" class="season__bar season__bar--harvest"></i>
+            </div>
+            <div class="season__row" role="row">
+              <span class="season__name">Más lluvias</span>
+              <i style="--from:4;--to:6" class="season__bar season__bar--rain"></i>
+              <i style="--from:10;--to:12" class="season__bar season__bar--rain"></i>
+            </div>
+            <div class="season__row" role="row">
+              <span class="season__name">Más seco</span>
+              <i style="--from:1;--to:3" class="season__bar season__bar--dry"></i>
+              <i style="--from:7;--to:9" class="season__bar season__bar--dry"></i>
+            </div>
+            <div class="season__row" role="row">
+              <span class="season__name">Fiestas</span>
+              <i style="--from:6;--to:8" class="season__bar season__bar--fest"></i>
+              <i style="--from:12;--to:13" class="season__bar season__bar--fest"></i>
+            </div>
+            <span class="season__now" id="seasonNow" aria-hidden="true"></span>
+          </div>
+          <p class="season__tip"><b>Nuestro consejo:</b> abril–junio u octubre–diciembre si quieres vivir la cosecha; enero, febrero, julio o agosto si prefieres caminos más secos.</p>
+        </article>
+      </div>
+
+      <!-- Información práctica -->
+      <div class="guide">
+        <article class="guide__item">
+          <span class="guide__n">01</span>
+          <h3>Cómo llegar</h3>
+          <p>Por carretera desde Neiva, Ibagué o Chaparral. Hay buses intermunicipales y camperos; consulta horarios en las terminales y el estado de las vías antes de salir.</p>
+          <a href="#mapa" data-link class="guide__link">Ver el mapa</a>
+        </article>
+        <article class="guide__item">
+          <span class="guide__n">02</span>
+          <h3>Dónde dormir</h3>
+          <p>Hoteles alrededor del parque principal, hostales sencillos y fincas cafeteras que reciben huéspedes. Escríbenos y te conectamos con anfitriones locales.</p>
+          <a href="contacto.html" class="guide__link">Pedir recomendaciones</a>
+        </article>
+        <article class="guide__item">
+          <span class="guide__n">03</span>
+          <h3>Dónde comer</h3>
+          <p>Restaurantes de comida casera cerca de la plaza, la plaza de mercado para desayunar y, en las fincas, almuerzo de fogón con lo que da la tierra.</p>
+          <a href="cultura.html#comida" class="guide__link">Ver la carta</a>
+        </article>
+        <article class="guide__item">
+          <span class="guide__n">04</span>
+          <h3>Dinero y señal</h3>
+          <p>Lleva efectivo: en las veredas casi no se paga con tarjeta. La señal de celular es buena en la cabecera y puede fallar en las zonas altas.</p>
+        </article>
+        <article class="guide__item">
+          <span class="guide__n">05</span>
+          <h3>Salud y cuidado</h3>
+          <p>Hay servicios de salud en la cabecera municipal. Camina con guía local en rutas largas, hidrátate y usa protector solar: el sol de montaña engaña.</p>
+        </article>
+        <article class="guide__item">
+          <span class="guide__n">06</span>
+          <h3>Respeto por el territorio</h3>
+          <p>Pide permiso antes de fotografiar a las personas, visita el territorio Nasa solo con acompañamiento de la comunidad y llévate tu basura de regreso.</p>
+        </article>
+      </div>
+
+      <!-- Maleta -->
+      <div class="pack" id="maleta">
+        <div class="pack__intro">
+          <h3 class="pack__title">Tu <em>maleta</em></h3>
+          <p>Marca lo que ya empacaste. La lista se guarda en este navegador.</p>
+          <p class="pack__count" aria-live="polite"><b id="packCount" translate="no">0</b> / <span id="packTotal" translate="no">10</span> <span class="pack__label">empacados</span> <span class="pack__done" id="packDone">¡Listo para subir!</span></p>
+          <div class="pack__actions">
+            <button class="btn-line btn-line--quiet" type="button" id="packReset">Vaciar lista</button>
+            <a class="btn-line" href="contacto.html">Planear mi visita</a>
+          </div>
+        </div>
+        <ul class="pack__list" id="packList">
+          <li><label><input type="checkbox" value="chaqueta"><span>Chaqueta ligera para las noches</span></label></li>
+          <li><label><input type="checkbox" value="impermeable"><span>Impermeable o paraguas</span></label></li>
+          <li><label><input type="checkbox" value="botas"><span>Zapatos o botas para caminar</span></label></li>
+          <li><label><input type="checkbox" value="sol"><span>Protector solar y gorra</span></label></li>
+          <li><label><input type="checkbox" value="repelente"><span>Repelente de insectos</span></label></li>
+          <li><label><input type="checkbox" value="efectivo"><span>Efectivo en billetes pequeños</span></label></li>
+          <li><label><input type="checkbox" value="documento"><span>Documento de identidad</span></label></li>
+          <li><label><input type="checkbox" value="botella"><span>Botella de agua reutilizable</span></label></li>
+          <li><label><input type="checkbox" value="bateria"><span>Batería externa para el celular</span></label></li>
+          <li><label><input type="checkbox" value="curiosidad"><span>Ganas de probar café recién tostado</span></label></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-section="Pie de página" data-num="·" data-ambience="forest">
+    <div class="flagline flagline--wide" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img class="footer__logo" src="img/logo-256.png" width="256" height="256" alt="Planadas — café, naturaleza, personas" loading="lazy" decoding="async">
+        <p class="footer__lead">Un viaje al sur del Tolima, <em>donde la montaña se sirve en taza.</em></p>
+        <a href="contacto.html" class="btn-line btn-line--light">Planear mi visita</a>
+      </div>
+
+      <nav class="footer__col" aria-label="Índice del sitio">
+        <p class="footer__title">Índice</p>
+        <ul>
+            <li><a href="index.html"><span>I</span>Inicio</a></li>
+            <li><a href="lugares.html"><span>II</span>Lugares</a></li>
+            <li><a href="rutas.html"><span>III</span>Rutas cafeteras</a></li>
+            <li><a href="cultura.html"><span>IV</span>Cultura y sabores</a></li>
+            <li><a href="experiencias.html"><span>V</span>Experiencias y eventos</a></li>
+            <li><a href="viaje.html" aria-current="page"><span>VI</span>Planea tu viaje</a></li>
+            <li><a href="contacto.html"><span>VII</span>Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__title">Para el viajero</p>
+        <ul>
+          <li><a href="viaje.html#mundo">Dónde queda Planadas</a></li>
+          <li><a href="viaje.html#mapa">Cómo llegar</a></li>
+          <li><a href="viaje.html#viaje">Clima y temporadas</a></li>
+          <li><a href="rutas.html#origen">Película del territorio</a></li>
+          <li><a href="experiencias.html#eventos">Calendario de eventos</a></li>
+          <li><a href="experiencias.html#experiencias">Turismo comunitario</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__title">Contacto</p>
+        <ul class="footer__contact">
+          <!-- VERIFICAR: correo y cuenta de Instagram reales del proyecto -->
+          <li><a href="mailto:hola@visitaplanadas.co">hola@visitaplanadas.co</a></li>
+          <li>Instagram · @visitaplanadas</li>
+          <li>Parque principal<br>Planadas, Tolima · Colombia</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer__word" aria-hidden="true">Planadas</p>
+
+    <details class="credits">
+      <summary>Créditos de fotografía, sonido y mapas</summary>
+      <div class="credits__body">
+        <!-- VERIFICAR: autoría y permiso de uso de las fotografías de Planadas aportadas al proyecto -->
+        <p>La mayoría de fotografías son de Planadas y fueron aportadas al proyecto por la comunidad. Las demás vienen de <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, usadas según sus licencias libres; algunas son ilustrativas de Colombia y no fueron tomadas en Planadas.</p>
+        <p class="credits__h">Fotografía · Wikimedia Commons</p>
+        <ul>
+          <li><span>hero</span> <a href="https://commons.wikimedia.org/wiki/File:Cultivos_de_Caf%C3%A9_Gaitania.JPG" target="_blank" rel="noopener">Cultivos de Café Gaitania</a> — Difefoga · CC BY-SA 4.0</li>
+          <li><span>manifiesto-1</span> <a href="https://commons.wikimedia.org/wiki/File:Grano_de_caf%C3%A9_Gaitania.JPG" target="_blank" rel="noopener">Grano de café Gaitania</a> — Difefoga · CC BY-SA 4.0</li>
+          <li><span>manifiesto-2</span> <a href="https://commons.wikimedia.org/wiki/File:NP_colombia_coffee_drying_(5867167147).jpg" target="_blank" rel="noopener">NP colombia coffee drying</a> — CIAT · CC BY-SA 2.0</li>
+          <li><span>ruta-1</span> <a href="https://commons.wikimedia.org/wiki/File:Planadas_Tolima.jpg" target="_blank" rel="noopener">Planadas Tolima</a> — Felviper · CC BY-SA 4.0</li>
+          <li><span>ruta-2</span> <a href="https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Gaitania.JPG" target="_blank" rel="noopener">Panorámica de Gaitania</a> — Difefoga · CC BY-SA 4.0</li>
+          <li><span>ruta-3</span> <a href="https://commons.wikimedia.org/wiki/File:Ca%C3%B1%C3%B3n_R%C3%ADo_Ata.jpg" target="_blank" rel="noopener">Cañón Río Ata</a> — Miguelysara284 · CC BY-SA 4.0</li>
+          <li><span>contacto</span> <a href="https://commons.wikimedia.org/wiki/File:S%C3%ADtio_Las_Mar%C3%ADas,_Vda_la_Ilusi%C3%B3n._Planadas_Tolima.jpg" target="_blank" rel="noopener">Sitio Las Marías, vereda La Ilusión</a> — Miguelysara284 · CC BY-SA 4.0</li>
+          <li><span>mapa</span> <a href="https://commons.wikimedia.org/wiki/File:Nevado_del_Huila_aerial.jpg" target="_blank" rel="noopener">Nevado del Huila aerial</a> — Alessandro Verniani · CC BY-SA 4.0</li>
+          <li><span>comida-2</span> <a href="https://commons.wikimedia.org/wiki/File:Tamal_tolimense_abierto.jpg" target="_blank" rel="noopener">Tamal tolimense abierto</a> — JOAN · CC BY-SA 4.0</li>
+          <li><span>comida-3</span> <a href="https://commons.wikimedia.org/wiki/File:Sancocho_de_gallina_yopal.jpg" target="_blank" rel="noopener">Sancocho de gallina</a> — Daniestrella123 · CC BY-SA 4.0</li>
+          <li><span>comida-4</span> <a href="https://commons.wikimedia.org/wiki/File:Bollo_de_mazorca.jpg" target="_blank" rel="noopener">Bollo de mazorca</a> — Jdvillalobos · CC BY 3.0</li>
+          <li><span>comida-5</span> <a href="https://commons.wikimedia.org/wiki/File:Arepa_asada.JPG" target="_blank" rel="noopener">Arepa asada</a> — Kazem · CC BY-SA 3.0</li>
+          <li><span>comida-6</span> <a href="https://commons.wikimedia.org/wiki/File:Bizcocho_de_achira.png" target="_blank" rel="noopener">Bizcocho de achira</a> — Tyrion Altamira · CC BY-SA 4.0</li>
+          <li><span>comida-7</span> <a href="https://commons.wikimedia.org/wiki/File:Insulsos.jpg" target="_blank" rel="noopener">Insulsos</a> — WIKIRAICES · CC BY-SA 4.0</li>
+          <li><span>comida-8</span> <a href="https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_on_the_surface._01.jpg" target="_blank" rel="noopener">Roasted coffee beans</a> — A S M Jobaer · CC BY-SA 4.0</li>
+          <li><span>comida-9</span> <a href="https://commons.wikimedia.org/wiki/File:Black_coffee_on_wooden_table_outdoors._(51528275111).jpg" target="_blank" rel="noopener">Black coffee on wooden table</a> — Nenad Stojkovic · CC BY 2.0</li>
+          <li><span>evento-3</span> <a href="https://commons.wikimedia.org/wiki/File:Coffee_tree_with_many_coffee-cherries_growing_on_it_(by_Brian_Smith).jpg" target="_blank" rel="noopener">Coffee tree with many coffee-cherries</a> — U. S. Fish and Wildlife Service · Dominio público</li>
+          <li><span>evento-5</span> <a href="https://commons.wikimedia.org/wiki/File:Christmas_lights,_Sons%C3%B3n_Antioquia.jpg" target="_blank" rel="noopener">Christmas lights, Sonsón Antioquia</a> — mauricio agudelo · Dominio público</li>
+          <li><span>exp-4</span> <a href="https://commons.wikimedia.org/wiki/File:Fog%C3%B3n_de_le%C3%B1a,_comida_t%C3%ADpica_simacotera.JPG" target="_blank" rel="noopener">Fogón de leña</a> — Manale1201 · CC BY-SA 4.0</li>
+        </ul>
+        <p class="credits__h">Sonido</p>
+        <ul>
+          <li><span>bosque.mp3</span> <a href="https://commons.wikimedia.org/wiki/File:Turdus_fuscater_-_Great_Thrush_XC243219.mp3" target="_blank" rel="noopener">Turdus fuscater - Great Thrush XC243219</a> — Niels Krabbe · CC BY-SA 4.0</li>
+          <li><span>rio.mp3</span> <a href="https://commons.wikimedia.org/wiki/File:433589_jackthemurray_stream-river-water-up-close.wav" target="_blank" rel="noopener">stream-river-water-up-close</a> — jackthemurray · CC0</li>
+          <li><span>cuerdas-1922.mp3</span> <a href="https://commons.wikimedia.org/wiki/File:Jorge_%C3%81%C3%B1ez_Avenda%C3%B1o_and_Alcides_Brice%C3%B1o_performing_%22Ingrata%22_in_December_1922.mp3" target="_blank" rel="noopener">«Ingrata», diciembre de 1922</a> — Jorge Áñez Avendaño y Alcides Briceño · Dominio público</li>
+          <li><span>Viento, fogón y campanas</span> sintetizados en el navegador.</li>
+        </ul>
+        <p class="credits__h">Mapas y video</p>
+        <ul>
+          <li><span>Globo satelital</span> Esri World Imagery — Esri, Maxar, Earthstar Geographics · globe.gl / three-globe (NASA Blue Marble)</li>
+          <li><span>Fronteras</span> Natural Earth vía world-atlas</li>
+          <li><span>Mapa interactivo</span> Google Maps</li>
+          <li><span>Película</span> video generado con inteligencia artificial</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="footer__row">
+      <p>© <span id="year" translate="no">2026</span> Planadas · Tolima · Colombia</p>
+      <p><em>Hecho con café de origen</em></p>
+      <a href="#contenido" data-link>Volver arriba ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

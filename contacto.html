@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto · Planadas, Tolima</title>
+  <meta name="description" content="Escríbenos para planear tu visita a Planadas, Tolima.">
+  <meta name="theme-color" content="#1E1511">
+  <link rel="icon" type="image/png" href="img/logo-96.png">
+  <link rel="apple-touch-icon" href="img/logo-256.png">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body class="page-contacto" data-page="contacto">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__ring"><em class="cursor__txt"></em></span><span class="cursor__dot"></span></div>
+
+  <!-- ============ BARRA SUPERIOR ============ -->
+  <header class="topbar" id="topbar">
+    <a href="index.html" class="brand">
+      <img class="brand__logo" src="img/logo-96.png" width="96" height="96" alt="Logo de Planadas: café, naturaleza, personas">
+      <span class="brand__word">Planadas<em>Tolima · Colombia</em></span>
+    </a>
+    <div class="topbar__coords"><span aria-hidden="true">3°11′ N</span><i></i><span aria-hidden="true">75°39′ O</span><a href="viaje.html#viaje" class="wx-chip" id="wxChip" hidden><span class="wx-chip__icon" id="wxChipIcon"></span><b id="wxChipTemp" translate="no">—</b><em id="wxChipText"></em></a></div>
+    <div class="topbar__right">
+      <button class="lang" id="langBtn" type="button" aria-label="Cambiar idioma / Change language"><span data-l="es">ES</span><i></i><span data-l="en">EN</span></button>
+      <a href="contacto.html" class="topbar__cta">Planear visita</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="indexMenu">
+        <span class="menu-btn__label" data-open="Índice" data-close="Cerrar">Índice</span>
+        <span class="menu-btn__lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MENÚ ÍNDICE ============ -->
+  <nav class="index" id="indexMenu" aria-label="Índice del viaje" aria-hidden="true">
+    <div class="index__bg"></div>
+    <div class="index__inner">
+      <div class="index__col">
+        <p class="label index__eyebrow">Índice del viaje</p>
+        <ol class="index__list">
+          <li><a href="index.html" data-preview="img/fotos/hero.webp" data-label="Inicio"><span class="index__num">I</span><span class="index__name">Inicio</span><span class="index__meta">La montaña</span></a></li>
+          <li><a href="lugares.html" data-preview="img/fotos/iglesia-1.webp" data-label="Lugares"><span class="index__num">II</span><span class="index__name">Lugares</span><span class="index__meta">Parque y alrededores</span></a></li>
+          <li><a href="rutas.html" data-preview="img/fotos/ruta-1.webp" data-label="Rutas cafeteras"><span class="index__num">III</span><span class="index__name">Rutas cafeteras</span><span class="index__meta">Cuatro caminos</span></a></li>
+          <li><a href="cultura.html" data-preview="img/fotos/cultura-danza.webp" data-label="Cultura y sabores"><span class="index__num">IV</span><span class="index__name">Cultura y sabores</span><span class="index__meta">Memoria y cocina</span></a></li>
+          <li><a href="experiencias.html" data-preview="img/fotos/familia-cafetera.webp" data-label="Experiencias y eventos"><span class="index__num">V</span><span class="index__name">Experiencias y eventos</span><span class="index__meta">Con la gente</span></a></li>
+          <li><a href="viaje.html" data-preview="img/fotos/mapa.webp" data-label="Planea tu viaje"><span class="index__num">VI</span><span class="index__name">Planea tu viaje</span><span class="index__meta">Mapa, clima y maleta</span></a></li>
+          <li><a href="contacto.html" aria-current="page" data-preview="img/fotos/contacto.webp" data-label="Contacto"><span class="index__num">VII</span><span class="index__name">Contacto</span><span class="index__meta">Escríbenos</span></a></li>
+        </ol>
+      </div>
+      <aside class="index__aside">
+        <figure class="ph index__preview" id="indexPreview" data-label="Escríbenos"><div class="ph__img"><img src="img/fotos/contacto.webp" alt="" loading="lazy" decoding="async"></div></figure>
+        <div class="index__foot index__social">
+          <p><em>Planadas, Tolima</em><br>Cordillera Central de los Andes</p>
+          <div class="flagline" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </aside>
+    </div>
+  </nav>
+
+  <!-- ============ CONTROLES FIJOS ============ -->
+  <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Activar o silenciar el sonido ambiente">
+    <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="sound__txt">
+      <span class="sound__state" id="soundState">Sonido apagado</span>
+      <span class="sound__scene" id="soundScene">Mirlas del bosque de niebla</span>
+    </span>
+  </button>
+
+  <div class="rail" aria-hidden="true">
+    <span class="rail__num" id="railNum">I</span>
+    <span class="rail__line"><i id="railProg"></i></span>
+    <span class="rail__name" id="railName"></span>
+  </div>
+
+  <main id="contenido">
+    <!-- ============ CONTACTO ============ -->
+    <section class="contact" id="contacto" data-section="Contacto" data-num="VII" data-ambience="forest">
+      <div class="contact__grid">
+        <div class="contact__intro">
+          <p class="label"><span class="label__rule"></span>VII &nbsp;·&nbsp; Contacto</p>
+          <h1 class="contact__big">Ven a<br><em>Planadas</em></h1>
+          <p class="contact__lead">Cuéntanos cuándo quieres venir y qué te gustaría vivir. Te ayudamos a conectar con guías, fincas y anfitriones locales.</p>
+          <div class="contact__data">
+            <!-- VERIFICAR: correo, Instagram y WhatsApp reales del proyecto -->
+            <p><span>Correo</span><a href="mailto:hola@visitaplanadas.co">hola@visitaplanadas.co</a></p>
+            <p><span>Instagram</span>@visitaplanadas</p>
+            <p><span>Oficina</span>Parque principal · Planadas, Tolima</p>
+          </div>
+        </div>
+
+        <!--
+          CONFIGURACIÓN DEL FORMULARIO (sitio estático, sin servidor propio):
+          - data-formspree: pega aquí la dirección de tu formulario de Formspree,
+            por ejemplo https://formspree.io/f/abcdwxyz . Con ella, la carta se envía
+            de verdad y llega a tu correo.
+          - data-whatsapp: número de WhatsApp con indicativo y sin espacios ni «+»,
+            por ejemplo 573001234567 . Si lo pones, aparece el botón de WhatsApp.
+          - data-email: correo que se abre como respaldo si no hay Formspree.
+        -->
+        <form class="letter" id="letter" novalidate
+              data-formspree=""
+              data-whatsapp=""
+              data-email="hola@visitaplanadas.co">
+          <p class="letter__date">Planadas, Tolima — <span id="letterDate" translate="no"></span></p>
+          <p class="letter__greet"><em>Querida montaña:</em></p>
+
+          <p class="letter__line">Me llamo
+            <label class="field"><input type="text" name="nombre" required placeholder="tu nombre" aria-label="Tu nombre" autocomplete="name"></label>
+            y me pueden escribir a
+            <label class="field"><input type="email" name="correo" required placeholder="tu correo" aria-label="Tu correo" autocomplete="email"></label>
+          </p>
+          <p class="letter__line">Quisiera visitarles en
+            <label class="field field--sm"><input type="text" name="fecha" placeholder="mes o fecha" aria-label="Mes o fecha del viaje"></label>
+            con
+            <label class="field field--xs"><input type="number" name="personas" min="1" placeholder="2" aria-label="Número de personas"></label>
+            personas, y me gustaría vivir:
+          </p>
+
+          <fieldset class="chips">
+            <legend class="sr-only">Intereses</legend>
+            <label><input type="checkbox" name="interes" value="Ruta cafetera"><span>Ruta cafetera</span></label>
+            <label><input type="checkbox" name="interes" value="Cata de café"><span>Cata de café</span></label>
+            <label><input type="checkbox" name="interes" value="Cultura Nasa"><span>Cultura Nasa</span></label>
+            <label><input type="checkbox" name="interes" value="Cocina de fogón"><span>Cocina de fogón</span></label>
+            <label><input type="checkbox" name="interes" value="Senderismo y aves"><span>Senderismo y aves</span></label>
+            <label><input type="checkbox" name="interes" value="Eventos"><span>Eventos</span></label>
+          </fieldset>
+
+          <label class="field field--area"><textarea name="mensaje" rows="3" placeholder="Algo más que quieras contarnos…" aria-label="Mensaje"></textarea></label>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="letter__sign">
+            <button type="submit" class="btn-seal"><span>Enviar carta</span></button>
+            <a class="btn-line btn-line--quiet letter__wa" id="letterWa" href="https://wa.me/" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a>
+          </div>
+          <p class="letter__status" id="letterStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-section="Pie de página" data-num="·" data-ambience="forest">
+    <div class="flagline flagline--wide" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img class="footer__logo" src="img/logo-256.png" width="256" height="256" alt="Planadas — café, naturaleza, personas" loading="lazy" decoding="async">
+        <p class="footer__lead">Un viaje al sur del Tolima, <em>donde la montaña se sirve en taza.</em></p>
+        <a href="contacto.html" class="btn-line btn-line--light">Planear mi visita</a>
+      </div>
+
+      <nav class="footer__col" aria-label="Índice del sitio">
+        <p class="footer__title">Índice</p>
+        <ul>
+            <li><a href="index.html"><span>I</span>Inicio</a></li>
+            <li><a href="lugares.html"><span>II</span>Lugares</a></li>
+            <li><a href="rutas.html"><span>III</span>Rutas cafeteras</a></li>
+            <li><a href="cultura.html"><span>IV</span>Cultura y sabores</a></li>
+            <li><a href="experiencias.html"><span>V</span>Experiencias y eventos</a></li>
+            <li><a href="viaje.html"><span>VI</span>Planea tu viaje</a></li>
+            <li><a href="contacto.html" aria-current="page"><span>VII</span>Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__title">Para el viajero</p>
+        <ul>
+          <li><a href="viaje.html#mundo">Dónde queda Planadas</a></li>
+          <li><a href="viaje.html#mapa">Cómo llegar</a></li>
+          <li><a href="viaje.html#viaje">Clima y temporadas</a></li>
+          <li><a href="rutas.html#origen">Película del territorio</a></li>
+          <li><a href="experiencias.html#eventos">Calendario de eventos</a></li>
+          <li><a href="experiencias.html#experiencias">Turismo comunitario</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__title">Contacto</p>
+        <ul class="footer__contact">
+          <!-- VERIFICAR: correo y cuenta de Instagram reales del proyecto -->
+          <li><a href="mailto:hola@visitaplanadas.co">hola@visitaplanadas.co</a></li>
+          <li>Instagram · @visitaplanadas</li>
+          <li>Parque principal<br>Planadas, Tolima · Colombia</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer__word" aria-hidden="true">Planadas</p>
+
+    <details class="credits">
+      <summary>Créditos de fotografía, sonido y mapas</summary>
+      <div class="credits__body">
+        <!-- VERIFICAR: autoría y permiso de uso de las fotografías de Planadas aportadas al proyecto -->
+        <p>La mayoría de fotografías son de Planadas y fueron aportadas al proyecto por la comunidad. Las demás vienen de <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, usadas según sus licencias libres; algunas son ilustrativas de Colombia y no fueron tomadas en Planadas.</p>
+        <p class="credits__h">Fotografía · Wikimedia Commons</p>
+        <ul>
+          <li><span>hero</span> <a href="https://commons.wikimedia.org/wiki/File:Cultivos_de_Caf%C3%A9_Gaitania.JPG" target="_blank" rel="noopener">Cultivos de Café Gaitania</a> — Difefoga · CC BY-SA 4.0</li>
+          <li><span>manifiesto-1</span> <a href="https://commons.wikimedia.org/wiki/File:Grano_de_caf%C3%A9_Gaitania.JPG" target="_blank" rel="noopener">Grano de café Gaitania</a> — Difefoga · CC BY-SA 4.0</li>
+          <li><span>manifiesto-2</span> <a href="https://commons.wikimedia.org/wiki/File:NP_colombia_coffee_drying_(5867167147).jpg" target="_blank" rel="noopener">NP colombia coffee drying</a> — CIAT · CC BY-SA 2.0</li>
+          <li><span>ruta-1</span> <a href="https://commons.wikimedia.org/wiki/File:Planadas_Tolima.jpg" target="_blank" rel="noopener">Planadas Tolima</a> — Felviper · CC BY-SA 4.0</li>
+          <li><span>ruta-2</span> <a href="https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Gaitania.JPG" target="_blank" rel="noopener">Panorámica de Gaitania</a> — Difefoga · CC BY-SA 4.0</li>
+          <li><span>ruta-3</span> <a href="https://commons.wikimedia.org/wiki/File:Ca%C3%B1%C3%B3n_R%C3%ADo_Ata.jpg" target="_blank" rel="noopener">Cañón Río Ata</a> — Miguelysara284 · CC BY-SA 4.0</li>
+          <li><span>contacto</span> <a href="https://commons.wikimedia.org/wiki/File:S%C3%ADtio_Las_Mar%C3%ADas,_Vda_la_Ilusi%C3%B3n._Planadas_Tolima.jpg" target="_blank" rel="noopener">Sitio Las Marías, vereda La Ilusión</a> — Miguelysara284 · CC BY-SA 4.0</li>
+          <li><span>mapa</span> <a href="https://commons.wikimedia.org/wiki/File:Nevado_del_Huila_aerial.jpg" target="_blank" rel="noopener">Nevado del Huila aerial</a> — Alessandro Verniani · CC BY-SA 4.0</li>
+          <li><span>comida-2</span> <a href="https://commons.wikimedia.org/wiki/File:Tamal_tolimense_abierto.jpg" target="_blank" rel="noopener">Tamal tolimense abierto</a> — JOAN · CC BY-SA 4.0</li>
+          <li><span>comida-3</span> <a href="https://commons.wikimedia.org/wiki/File:Sancocho_de_gallina_yopal.jpg" target="_blank" rel="noopener">Sancocho de gallina</a> — Daniestrella123 · CC BY-SA 4.0</li>
+          <li><span>comida-4</span> <a href="https://commons.wikimedia.org/wiki/File:Bollo_de_mazorca.jpg" target="_blank" rel="noopener">Bollo de mazorca</a> — Jdvillalobos · CC BY 3.0</li>
+          <li><span>comida-5</span> <a href="https://commons.wikimedia.org/wiki/File:Arepa_asada.JPG" target="_blank" rel="noopener">Arepa asada</a> — Kazem · CC BY-SA 3.0</li>
+          <li><span>comida-6</span> <a href="https://commons.wikimedia.org/wiki/File:Bizcocho_de_achira.png" target="_blank" rel="noopener">Bizcocho de achira</a> — Tyrion Altamira · CC BY-SA 4.0</li>
+          <li><span>comida-7</span> <a href="https://commons.wikimedia.org/wiki/File:Insulsos.jpg" target="_blank" rel="noopener">Insulsos</a> — WIKIRAICES · CC BY-SA 4.0</li>
+          <li><span>comida-8</span> <a href="https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_on_the_surface._01.jpg" target="_blank" rel="noopener">Roasted coffee beans</a> — A S M Jobaer · CC BY-SA 4.0</li>
+          <li><span>comida-9</span> <a href="https://commons.wikimedia.org/wiki/File:Black_coffee_on_wooden_table_outdoors._(51528275111).jpg" target="_blank" rel="noopener">Black coffee on wooden table</a> — Nenad Stojkovic · CC BY 2.0</li>
+          <li><span>evento-3</span> <a href="https://commons.wikimedia.org/wiki/File:Coffee_tree_with_many_coffee-cherries_growing_on_it_(by_Brian_Smith).jpg" target="_blank" rel="noopener">Coffee tree with many coffee-cherries</a> — U. S. Fish and Wildlife Service · Dominio público</li>
+          <li><span>evento-5</span> <a href="https://commons.wikimedia.org/wiki/File:Christmas_lights,_Sons%C3%B3n_Antioquia.jpg" target="_blank" rel="noopener">Christmas lights, Sonsón Antioquia</a> — mauricio agudelo · Dominio público</li>
+          <li><span>exp-4</span> <a href="https://commons.wikimedia.org/wiki/File:Fog%C3%B3n_de_le%C3%B1a,_comida_t%C3%ADpica_simacotera.JPG" target="_blank" rel="noopener">Fogón de leña</a> — Manale1201 · CC BY-SA 4.0</li>
+        </ul>
+        <p class="credits__h">Sonido</p>
+        <ul>
+          <li><span>bosque.mp3</span> <a href="https://commons.wikimedia.org/wiki/File:Turdus_fuscater_-_Great_Thrush_XC243219.mp3" target="_blank" rel="noopener">Turdus fuscater - Great Thrush XC243219</a> — Niels Krabbe · CC BY-SA 4.0</li>
+          <li><span>rio.mp3</span> <a href="https://commons.wikimedia.org/wiki/File:433589_jackthemurray_stream-river-water-up-close.wav" target="_blank" rel="noopener">stream-river-water-up-close</a> — jackthemurray · CC0</li>
+          <li><span>cuerdas-1922.mp3</span> <a href="https://commons.wikimedia.org/wiki/File:Jorge_%C3%81%C3%B1ez_Avenda%C3%B1o_and_Alcides_Brice%C3%B1o_performing_%22Ingrata%22_in_December_1922.mp3" target="_blank" rel="noopener">«Ingrata», diciembre de 1922</a> — Jorge Áñez Avendaño y Alcides Briceño · Dominio público</li>
+          <li><span>Viento, fogón y campanas</span> sintetizados en el navegador.</li>
+        </ul>
+        <p class="credits__h">Mapas y video</p>
+        <ul>
+          <li><span>Globo satelital</span> Esri World Imagery — Esri, Maxar, Earthstar Geographics · globe.gl / three-globe (NASA Blue Marble)</li>
+          <li><span>Fronteras</span> Natural Earth vía world-atlas</li>
+          <li><span>Mapa interactivo</span> Google Maps</li>
+          <li><span>Película</span> video generado con inteligencia artificial</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="footer__row">
+      <p>© <span id="year" translate="no">2026</span> Planadas · Tolima · Colombia</p>
+      <p><em>Hecho con café de origen</em></p>
+      <a href="#contenido" data-link>Volver arriba ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

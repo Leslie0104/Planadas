@@ -49,15 +49,17 @@ window.Soundscape = (function () {
   /* ---------- grabaciones (HTMLAudio con fundidos) ---------- */
   function track(src) {
     if (!tracks[src]) {
-      const el = new Audio(src);
+      const el = new Audio();
       el.loop = true;
-      el.preload = 'auto';
+      el.preload = 'none';
+      el.src = src;
       el.volume = 0;
       tracks[src] = { el, vol: 0, target: 0 };
     }
     return tracks[src];
   }
-  Object.values(FILES).forEach((list) => list.forEach(([src]) => track(src)));
+  // las grabaciones se crean solo al activar el sonido (no se descargan en cada visita)
+  const allFiles = () => Object.values(FILES).forEach((list) => list.forEach(([src]) => track(src)));
 
   let fadeRaf = null;
   function fadeStep() {
@@ -75,7 +77,7 @@ window.Soundscape = (function () {
   }
   function applyTracks() {
     const want = {};
-    if (enabled) (FILES[current] || []).forEach(([src, v]) => { want[src] = Math.max(want[src] || 0, v); });
+    if (enabled) (FILES[current] || []).forEach(([src, v]) => { track(src); want[src] = Math.max(want[src] || 0, v); });
     Object.entries(tracks).forEach(([src, t]) => {
       t.target = want[src] || 0;
       if (t.target > 0 && t.el.paused) {
@@ -298,7 +300,9 @@ window.Soundscape = (function () {
 
   // desbloquea todas las pistas dentro del gesto del usuario (Safari/iOS)
   function unlock() {
+    allFiles();
     Object.values(tracks).forEach((t) => {
+      if (!t.el.paused) return;
       const pr = t.el.play();
       if (pr && pr.then) pr.then(() => { if (t.target === 0) t.el.pause(); }).catch(() => {});
     });

@@ -1,19 +1,33 @@
 FOTOS DE LA PÁGINA — PLANADAS
-Las fotos actuales vienen de Wikimedia Commons con licencias libres (CC BY, CC BY-SA,
-CC0 o dominio público). Los autores aparecen en el pie de página, en "Créditos".
-Si reemplazas una foto por una tuya, borra o actualiza su línea de créditos en index.html.
+Todas las fotos están en formato WebP (más livianas) y se cargan solo cuando
+se van a ver (loading="lazy").
 
-Para cambiar una foto, guarda la nueva con el MISMO nombre:
+Para cambiar una foto:
+1. Redúcela a máximo 1.800 px de lado y guárdala en WebP con el MISMO nombre.
+2. Si cambias el nombre, actualiza el HTML de la página donde aparece.
+3. Si la foto es de Wikimedia Commons, agrega su crédito en el pie de página
+   («Créditos de fotografía, sonido y mapas»).
 
-Inicio ............ hero.jpg (vertical)
-Manifiesto ........ manifiesto-1.jpg, manifiesto-2.jpg
-Rutas ............. ruta-1.jpg ... ruta-4.jpg
-Cultura ........... cultura-1.jpg ... cultura-4.jpg
-Comida ............ comida-1.jpg ... comida-9.jpg
-Experiencias ...... exp-1.jpg ... exp-4.jpg
-Eventos ........... evento-1.jpg ... evento-5.jpg
-Parque central .... iglesia 1.jpeg (entrada), iglesia.jpg, estatua_1.jpg, estatua_2.jpg, estatua_3.jpg
-Menú (índice) ..... mapa.jpg, contacto.jpg
+Dónde se usa cada foto:
+Inicio ............ hero, manifiesto-1, manifiesto-2, iglesia-1, ruta-1, cultura-danza,
+                    familia-cafetera, san-pedro, panorama-pueblo, mural-paz
+Lugares ........... plaza-aerea, iglesia-1, estatua-1/2/3, iglesia, letras-planadas, ocobos,
+                    lugar-gaitania, rio, mirador-cruz, sendero-cascada, contacto, mapa
+Rutas ............. ruta-2, ruta-1, lugar-gaitania, ruta-3, mujeres-cafeteras, manifiesto-2 (portada del video)
+Cultura y sabores . cultura-danza, baile, cafe-nasa, artesania-chaquira, san-pedro,
+                    comida-lechona, comida-2 ... comida-9
+Experiencias ...... mercado-campesino, familia-cafetera, cata, manillas, exp-4,
+                    sendero-cascada, cafetera-producto, fiesta-desfile, evento-3, evento-5
+Planea tu viaje ... panorama-pueblo, mapa
+Contacto .......... (ninguna)
+
+Fotos que aún son genéricas (no tomadas en Planadas) y conviene reemplazar:
+comida-2 a comida-9, exp-4 (fogón), evento-3 (cafeto), evento-5 (alumbrado navideño),
+manifiesto-2 (secado de café), hero (cafetales de Gaitania: sí es del municipio).
+
+Los originales en alta resolución quedaron fuera del repositorio, en la carpeta
+«Planadas-fotos-originales», junto a la carpeta del proyecto.
 
 SONIDOS (carpeta audio/): bosque.mp3, rio.mp3, cuerdas-1922.mp3
+Se descargan solo cuando el visitante activa el sonido.
 Para cambiar qué suena en cada sección, edita FILES al inicio de js/sound.js.
